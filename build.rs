@@ -1,7 +1,6 @@
 use std::env;
 use std::path;
 
-
 fn main() {
     let bindings = bindgen::Builder::default()
         .header("wrapper.h")
