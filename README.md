@@ -1,4 +1,12 @@
-# rust-gettextpo
+<p align="center"><img src="docs/assets/banner.png" alt="rust-gettextpo: Read and write GNU gettext PO translation files from Rust" width="880"></p>
+
+<p align="center"><strong>Read and write GNU gettext PO translation files from Rust</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/rust-gettextpo" alt="License"></a> <a href="https://github.com/conao3/rust-gettextpo/stargazers"><img src="https://img.shields.io/github/stars/conao3/rust-gettextpo?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#api-overview">API Overview</a> | <a href="#license">License</a></p>
+
+<h1>rust-gettextpo</h1>
 
 Rust bindings for `libgettextpo`, the GNU gettext PO file library.
 
