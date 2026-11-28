@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/assets/banner.png" alt="rust-gettextpo: Read and write GNU gettext PO translation files from Rust" width="880"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="rust-gettextpo: Rust FFI bindings for GNU gettext&#x27;s libgettextpo" width="880"></p>
 
-<p align="center"><strong>Read and write GNU gettext PO translation files from Rust</strong></p>
+<p align="center"><strong>Rust FFI bindings for GNU gettext's libgettextpo</strong></p>
 
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/rust-gettextpo" alt="License"></a> <a href="https://github.com/conao3/rust-gettextpo/stargazers"><img src="https://img.shields.io/github/stars/conao3/rust-gettextpo?style=flat" alt="GitHub stars"></a></p>
 
