@@ -10,7 +10,7 @@
 
 Rust bindings for `libgettextpo`, the GNU gettext PO file library.
 
-This crate provides safe access to the `libgettextpo` C library, enabling you to read, write, and manipulate GNU gettext PO (Portable Object) translation files directly from Rust.
+This crate exposes the raw C API for reading, writing, and manipulating GNU gettext PO (Portable Object) translation files. The raw functions are unsafe: follow the ownership, lifetime, and callback requirements in the installed `gettext-po.h`. The `header` module provides safe helpers for individual header fields.
 
 ## Installation
 
@@ -21,15 +21,33 @@ Add this to your `Cargo.toml`:
 gettextpo = "0.1"
 ```
 
-**Note:** This crate requires `libgettextpo` to be installed on your system. On Debian/Ubuntu:
+Building requires the `libgettextpo` development headers and library, a native linker, and `libclang` for bindgen. On Debian/Ubuntu, the relevant packages include `libgettextpo-dev` and `libclang-dev`. The installed header and library must provide the same API versions (including `po_file_read_v3` and `po_file_write_v2`).
+
+If gettext is installed outside the compiler's default search paths, set either or both directories before building:
 
 ```sh
-apt install libgettextpo-dev
+export GETTEXTPO_INCLUDE_DIR=/opt/gettext/include
+export GETTEXTPO_LIB_DIR=/opt/gettext/lib
+cargo build
 ```
+
+Use `LIBCLANG_PATH` if bindgen cannot find libclang. For a nonstandard shared-library installation, configure your platform's runtime loader separately.
 
 ## API Overview
 
-This crate exposes the following functions from `libgettextpo`:
+### Safe header fields
+
+Use these helpers on the decoded header text (the header entry's `msgstr`), not on the literal lines from a PO file. They return owned C strings, preserving the bytes of catalogs that do not use UTF-8. A missing field returns `None`; an existing empty field returns an empty C string. Updating a field does not modify the source text.
+
+```rust
+use gettextpo::header::{field, set_field};
+
+let original = c"Language: fr\nContent-Type: text/plain; charset=UTF-8\n";
+let updated = set_field(original, c"Language", c"es");
+assert_eq!(field(&updated, c"Language").as_deref(), Some(c"es"));
+```
+
+The rest of this section lists raw functions from `libgettextpo`.
 
 ### File Operations
 
